@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "schedules": {
+    "daily-midnight": {
+      "task": "dailyReports",
+      "cron": "30 20 * * *"
+    },
+    "daily-catch-up": {
+      "task": "dailyReports",
+      "cron": "0 21 * * *"
+    }
+  }
+}

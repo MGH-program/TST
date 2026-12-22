@@ -1,0 +1,34 @@
+{
+  "name": "study-timer-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Telegram study timer bot with Telegram Serverless runtime and a Cloudflare D1 rollback path",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc",
+    "deploy": "npm run deploy:tgcloud",
+    "deploy:tgcloud": "npm run sync:tgcloud && tgcloud push",
+    "deploy:cloudflare": "wrangler deploy --config wrangler.local.jsonc",
+    "sync:tgcloud": "node scripts/sync-tgcloud-modules.mjs",
+    "test": "node --test test/timer.test.js test/commands.test.js test/report.test.js test/garden.test.js test/exam.test.js test/theme.test.js test/serverless-adapter.test.js",
+    "build:report-assets": "node scripts/build-report-assets.mjs",
+    "samples": "node scripts/render-samples.mjs",
+    "build:garden-assets": "node scripts/build-garden-assets.mjs",
+    "prepare:import": "python scripts/prepare-d1-import.py backup/study-timer-db.sql --out migration-data",
+    "import:telegram": "node scripts/import-d1-to-telegram.mjs migration-data"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "^0.3.0",
+    "wrangler": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261129.1": true
+  },
+  "overrides": {
+    "ws": "8.23.0"
+  }
+}

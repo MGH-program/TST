@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "study-timer-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2025-10-01",
+  "vars": {
+    "DEFAULT_TIME_ZONE": "Asia/Tehran"
+  },
+  "triggers": {
+    "crons": [
+      "30 20 * * *",
+      "0 21 * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "YOUR_DATABASE_NAME",
+      "database_id": "YOUR_DATABASE_ID"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

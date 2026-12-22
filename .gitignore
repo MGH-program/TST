@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Local credentials and secrets
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+.tgcloud/
+
+# Local Cloudflare configuration
+wrangler.local.jsonc
+
+# Local tool state
+.wrangler/
+
+# Backups and imported database data
+backup/
+migration-data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Build output
+dist/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Local archives
+study-timer-bot.zip
